@@ -1,23 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { useContext, useState } from "react";
+import { AuthContext } from "./components/Auth";
+import Dashboard from "./components/Dashboard";
+import Register from "./components/Register";
+import Login from "./components/Login";
 
 function App() {
+
+  const {user}=useContext(AuthContext);
+  const[page,setPage]=useState("login");
+  if(user)return <Dashboard/>;
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <button onClick={()=>setPage("login")}>Login</button>
+      <button onClick={()=>setPage("register")}>Register</button>
+
+      {page==="login" && <Login />}
+      {page==="register" && <Register />}
     </div>
   );
 }
